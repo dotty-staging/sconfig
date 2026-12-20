@@ -657,7 +657,7 @@ class ConfigTest extends TestUtils {
       conf.getBooleanList("arrays.ofBoolean").asScala
     )
     val listOfLists = conf.getAnyRefList("arrays.ofArray").asScala map {
-      _.asInstanceOf[java.util.List[_]].asScala
+      _.asInstanceOf[java.util.List[?]].asScala
     }
     assertEquals(
       Seq(Seq("a", "b", "c"), Seq("a", "b", "c"), Seq("a", "b", "c")),
