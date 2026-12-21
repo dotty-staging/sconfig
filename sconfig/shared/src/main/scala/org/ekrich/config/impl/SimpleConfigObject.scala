@@ -449,7 +449,7 @@ final class SimpleConfigObject(
   override def resolveSubstitutions(
       context: ResolveContext,
       source: ResolveSource
-  ): ResolveResult[_ <: AbstractConfigObject] = {
+  ): ResolveResult[? <: AbstractConfigObject] = {
     if (resolveStatus eq ResolveStatus.RESOLVED)
       return ResolveResult.make(context, this)
     val sourceWithParent = source.pushParent(this)

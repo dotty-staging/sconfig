@@ -37,7 +37,7 @@ object AbstractConfigObject {
     }
 
   private[impl] def mergeOrigins(
-      stack: ju.Collection[_ <: AbstractConfigValue]
+      stack: ju.Collection[? <: AbstractConfigValue]
   ): ConfigOrigin = {
     if (stack.isEmpty)
       throw new ConfigException.BugOrBroken("can't merge origins on empty list")
@@ -177,7 +177,7 @@ abstract class AbstractConfigObject(_origin: ConfigOrigin)
   override def resolveSubstitutions(
       context: ResolveContext,
       source: ResolveSource
-  ): ResolveResult[_ <: AbstractConfigObject] = null
+  ): ResolveResult[? <: AbstractConfigObject] = null
 
   override def relativized(prefix: Path): AbstractConfigObject = null
 
@@ -197,7 +197,7 @@ abstract class AbstractConfigObject(_origin: ConfigOrigin)
   override def put(arg0: String, arg1: ConfigValue): ConfigValue =
     throw AbstractConfigObject.weAreImmutable("put")
 
-  override def putAll(arg0: ju.Map[_ <: String, _ <: ConfigValue]): Unit = {
+  override def putAll(arg0: ju.Map[? <: String, ? <: ConfigValue]): Unit = {
     throw AbstractConfigObject.weAreImmutable("putAll")
   }
 

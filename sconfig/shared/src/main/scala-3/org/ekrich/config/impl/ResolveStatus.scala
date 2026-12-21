@@ -12,7 +12,7 @@ enum ResolveStatus extends jl.Enum[ResolveStatus] {
 
 object ResolveStatus {
   def fromValues(
-      values: ju.Collection[_ <: AbstractConfigValue]
+      values: ju.Collection[? <: AbstractConfigValue]
   ): ResolveStatus = {
     import scala.jdk.CollectionConverters._
     values.asScala.find(_.resolveStatus == ResolveStatus.UNRESOLVED) match {
